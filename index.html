@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2b">
+<title>RevenueGuard 360 | Order-to-Cash Exception Intelligence</title>
+<style>
+:root{color-scheme:light;--nav:#101b2b;--paper:#fff;--bg:#f1f4f8;--ink:#172538;--muted:#526274;--line:#dbe3ec;--teal:#09695d;--mint:#b8f5df;--blue:#185cab;--red:#97352e;--amber:#79500e;font:15px/1.5 "Inter",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}a{color:inherit}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #438de5;outline-offset:3px}[hidden]{display:none!important}
+.layout{display:grid;grid-template-columns:243px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--nav);color:#e9f0f9;padding:24px 17px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:29px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:17px}.mark{display:grid;place-items:center;background:var(--mint);color:#10483f;border-radius:9px;width:36px;height:36px;font-size:13px}.nav-title{margin:0 0 8px 10px;color:#a9b7c9;font-size:11px;text-transform:uppercase;letter-spacing:.12em}nav{display:grid;gap:4px}nav button{background:transparent;color:#d2ddeb;border:0;border-radius:7px;text-align:left;padding:10px 12px;font-size:14px}nav button[aria-current="page"]{background:#24394b;color:#cbffed;font-weight:700}nav button:hover{background:#24394b}.sidefoot{margin-top:auto;font-size:13px;color:#b8c5d5}.sidefoot a{text-underline-offset:4px}
+main{padding:26px clamp(16px,3.5vw,54px) 44px;max-width:1550px;width:100%;margin:auto;align-self:start}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:23px;color:var(--muted);font-size:13px}.tag,.pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:12px;font-weight:700;background:#e5f2ef;color:var(--teal)}.hero{background:#142538;color:#fff;border-radius:15px;padding:clamp(20px,3vw,36px);display:flex;align-items:end;justify-content:space-between;gap:20px}.hero p{color:#c7d5e3;max-width:680px;margin:7px 0 0}.hero h1{font-size:clamp(28px,4vw,45px);line-height:1.1;margin:0;letter-spacing:-.035em}.primary,.secondary,.textbutton{border-radius:7px;padding:8px 12px;font-weight:700}.primary{background:var(--mint);color:#143f37;border:1px solid transparent;white-space:nowrap}.secondary{background:#fff;border:1px solid #c8d5e3;color:var(--ink)}.textbutton{background:transparent;color:var(--blue);border:0;padding:4px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.filters,.card,.metric{background:var(--paper);border:1px solid var(--line);border-radius:11px}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:10px;align-items:end;padding:13px;margin:16px 0}.filters label{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:700}.filters select{min-width:0;background:#f8fafc;color:var(--ink);border:1px solid #cbd7e4;border-radius:6px;padding:7px 6px;width:100%}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.metric{padding:16px}.metric h2{font-size:13px;color:var(--muted);margin:0;font-weight:700}.metric strong{display:block;font-size:clamp(19px,2.35vw,31px);line-height:1.25;letter-spacing:-.04em;overflow-wrap:anywhere;margin:5px 0}.metric small,.subtle{color:var(--muted)}.metric small{display:block}.metric small+small{margin-top:4px;color:#325678}.card{padding:15px 17px;margin-bottom:16px;min-width:0}.card h2{margin:0;font-size:19px}.card p{margin:6px 0 12px}.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}.barrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(48px,1.2fr) auto;align-items:center;gap:10px;margin:10px 0;font-size:13px}.track{height:9px;border-radius:8px;background:#edf1f5;overflow:hidden}.fill{height:100%;background:#137d70;border-radius:8px}.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.table-wrap{overflow:auto;margin-top:10px}table{border-collapse:collapse;text-align:left;width:100%;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid #e4eaf1;vertical-align:middle}th{background:#f4f7fa;color:#465669;white-space:nowrap}caption{text-align:left;color:var(--muted);padding:4px 0}.amount{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.pill{white-space:nowrap}.leak{color:var(--red);background:#f9e9e7}.risk{color:var(--amber);background:#fff1d6}.cash{color:#244d8b;background:#e9f0fe}.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin-top:14px}.insight{border:1px solid var(--line);border-top:3px solid #137d70;border-radius:8px;padding:13px}.insight h3{font-size:16px;margin:7px 0 0}.insight p{font-size:13px}.insight .owner{margin:0;color:var(--teal);font-weight:700}.pagination{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:12px}.pagination button:disabled{opacity:.45;cursor:default}.footer{color:var(--muted);font-size:12px}
+dialog{border:1px solid var(--line);border-radius:14px;color:var(--ink);width:min(730px,calc(100% - 22px));max-height:90vh;padding:22px;overflow:auto;box-shadow:0 22px 80px #0005}dialog::backdrop{background:#0b1729a8}dialog h2{margin:0}dialog p{margin:8px 0 12px}.callout{background:#edf6f3;border-left:4px solid #137d70;padding:10px 12px;margin:14px 0}.callout p{margin:3px 0}
+@media(max-width:1000px){.layout{grid-template-columns:195px minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:740px){.layout{display:block}.sidebar{position:static;height:auto;padding:13px 14px;gap:10px}.nav-title{display:none}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:7px 9px}.sidefoot{display:none}main{padding-top:13px}.top{margin-bottom:12px}.hero{align-items:start;flex-direction:column}.split{grid-template-columns:minmax(0,1fr)}.metric{padding:11px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><span class="mark" aria-hidden="true">RG</span> RevenueGuard 360</div>
+<div><p class="nav-title">Order-to-cash</p>
+<nav aria-label="Dashboard pages">
+<button type="button" data-page="overview" aria-current="page">Executive Overview</button>
+<button type="button" data-page="reconciliation">Order-to-Invoice</button>
+<button type="button" data-page="pricing">Pricing &amp; Schemes</button>
+<button type="button" data-page="returns">Returns &amp; Credits</button>
+<button type="button" data-page="workbench">Exception Workbench</button>
+</nav></div>
+<div class="sidefoot"><a href="https://sanjiban009-analytics.redrat130.chatgpt.site/">Back to Sanjiban’s portfolio</a></div>
+</aside>
+<main>
+<div class="top"><span id="breadcrumb">Order-to-cash / Executive Overview</span><span class="tag">Synthetic footwear data</span></div>
+<header class="hero">
+<div><h1 id="page-title" tabindex="-1">Order-to-Cash Intelligence</h1><p id="page-description"></p></div>
+<button class="primary" type="button" id="demo">Investigate an exception</button>
+</header>
+<form class="filters" id="filters" aria-label="Dashboard filters">
+<label>Financial year<select id="fy"><option value="2026">FY 2026–27</option><option value="2025">FY 2025–26</option><option value="2024">FY 2024–25</option></select></label>
+<label>Period<select id="period"><option value="ytd">Apr–Nov FYTD</option><option value="full">Full financial year</option></select></label>
+<label>State<select id="state"></select></label>
+<label>Distributor<select id="distributor"></select></label>
+<label>Warehouse<select id="warehouse"></select></label>
+<label>SKU<select id="sku"></select></label>
+<label>Exception type<select id="type"></select></label>
+<button class="secondary" type="button" id="reset-filters">Reset filters</button>
+</form>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div class="split" id="analytics"></div>
+<section class="card" aria-labelledby="insights-title">
+<h2 id="insights-title">Intelligence &amp; Next Actions</h2>
+<p class="subtle">Priorities based on your filters. Impact is measured before tax.</p>
+<div class="insight-grid" id="insights" aria-live="polite"></div>
+</section>
+<section class="card" id="case-section" tabindex="-1" aria-labelledby="case-title">
+<div class="headrow"><div><h2 id="case-title">Exceptions ranked by impact</h2><p class="subtle" id="scope" aria-live="polite"></p></div><button type="button" class="secondary" id="export">Export filtered CSV</button></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Exception table"><table>
+<thead><tr><th scope="col">Order</th><th scope="col">Exception</th><th scope="col">Distributor</th><th scope="col">Owner</th><th scope="col" class="amount">Impact</th><th scope="col" class="amount">Age</th></tr></thead>
+<tbody id="case-rows"></tbody></table></div>
+<div class="pagination"><button class="secondary" type="button" id="prev">Previous</button><span id="page-count" aria-live="polite"></span><button class="secondary" type="button" id="next">Next</button></div>
+</section>
+<footer class="footer">Indian financial year runs April–March. FYTD compares April–November across years. Latest demo snapshot is 30 November 2026. <a href="https://sanjiban009-analytics.redrat130.chatgpt.site/">Sanjiban Das portfolio</a></footer>
+</main>
+</div>
+<dialog id="detail" aria-labelledby="detail-title">
+<div class="headrow"><h2 id="detail-title">Exception details</h2><form method="dialog"><button class="secondary" type="submit" autofocus>Close</button></form></div>
+<div id="detail-content"></div>
+</dialog>
+<script>
+"use strict";
+const teams = [
+  ["West Bengal","Eastern Step Distribution","Kolkata DC"],
+  ["West Bengal","Ganga Trade Partners","Kolkata DC"],
+  ["Odisha","Coastal Footwear Supply","Cuttack DC"],
+  ["Bihar","Magadh Retail Supply","Patna DC"],
+  ["Maharashtra","Deccan Shoe Distribution","Bhiwandi DC"],
+  ["Assam","Brahmaputra Trade Supply","Guwahati DC"]
+];
+const products = [
+  ["RG-101 · Classic Slide",300],["RG-208 · School Shoe",450],
+  ["RG-310 · Daily Sandal",380],["RG-416 · Walking Shoe",700]
+];
+const groups = {
+  leak: {name:"Confirmed billing error", hint:"Gross correction value before tax"},
+  risk: {name:"Revenue at risk", hint:"Expected billing still pending"},
+  cash: {name:"Cash blocked", hint:"Disputed unpaid invoice value"}
+};
+const rules = [
+  {type:"Overbilling on short dispatch", page:"reconciliation", group:"leak", owner:"Billing",
+    action:"Validate proof of dispatch and submit a credit note for Finance approval."},
+  {type:"Dispatched, awaiting invoice", page:"reconciliation", group:"risk", owner:"Billing",
+    action:"Confirm goods issue and release the invoice after review."},
+  {type:"Duplicate invoice", page:"reconciliation", group:"leak", owner:"Billing",
+    action:"Match both invoices to the shipment and submit the duplicate for reversal."},
+  {type:"Unit price mismatch", page:"pricing", group:"leak", owner:"Commercial Finance",
+    action:"Verify the price approval and send the difference to Billing for correction."},
+  {type:"Scheme discount missing", page:"pricing", group:"leak", owner:"Sales Operations",
+    action:"Validate scheme eligibility and submit an adjustment for Finance review."},
+  {type:"Accepted return awaiting credit", page:"returns", group:"leak", owner:"Returns",
+    action:"Match the approved return receipt and request the pending credit note."},
+  {type:"Duplicate credit note", page:"returns", group:"leak", owner:"Finance",
+    action:"Check both credits against the return and review reversal of the duplicate."},
+  {type:"Invoice disputed and unpaid", page:"workbench", group:"cash", owner:"Collections",
+    action:"Review the dispute with the distributor and log an agreed payment follow-up."}
+];
+const pages = {
+  overview:["Executive Overview","Order-to-Cash Intelligence","Track billing errors, revenue at risk and blocked cash across the footwear distribution network."],
+  reconciliation:["Order-to-Invoice","Order-to-Invoice Reconciliation","Trace orders through dispatch and billing to find missing, excess or duplicate invoices."],
+  pricing:["Pricing & Schemes","Pricing & Scheme Audit","Compare invoiced values with approved unit prices and distributor schemes."],
+  returns:["Returns & Credits","Returns & Credit Notes","Reconcile approved returns against credits issued by Finance."],
+  workbench:["Exception Workbench","Exception Workbench","Prioritise cases by rupee impact and review the evidence, owner and next action."]
+};
+const currency = new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0});
+const integer = new Intl.NumberFormat("en-IN");
+const money = value => currency.format(value);
+const units = value => integer.format(value);
+const dateText = new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const date = value => dateText.format(new Date(value));
+const iso = (year,month,day) => new Date(Date.UTC(year,month,day)).toISOString().slice(0,10);
+const daysBetween = (start,end) => Math.round((Date.parse(end)-Date.parse(start))/86400000);
+const sum = rows => rows.reduce((total,row) => total + row.impact,0);
+
+function evidence(row) {
+  const {rule, qty, gap, rate, adjustment} = row;
+  const base = qty * rate;
+  switch (rule) {
+    case 0: return {
+      records:[["SFA order",row.id,`${units(qty)} pairs ordered`],
+        ["Dispatch",`DN-${row.id}`,`${units(qty-gap)} pairs shipped`],
+        ["ERP invoice",`INV-${row.id}`,`${units(qty)} pairs × ${money(rate)}`]],
+      impact:gap * rate,
+      summary:`The invoice billed ${units(gap)} more pairs than dispatch confirmed. At ${money(rate)} per pair, the proposed credit is ${money(gap*rate)} before tax.`
+    };
+    case 1: return {
+      records:[["Dispatch",`DN-${row.id}`,`${units(qty)} pairs × ${money(rate)} approved rate`],
+        ["ERP invoices",row.id,"No posted invoice in the demo snapshot"]],
+      impact:base, summary:`Dispatch confirmed ${units(qty)} pairs worth ${money(base)} at the approved unit rate. Billing is pending.`
+    };
+    case 2: return {
+      records:[["Dispatch",`DN-${row.id}`,`${units(qty)} pairs shipped once`],
+        ["ERP invoice",`INV-${row.id}-A`,money(base)],
+        ["ERP invoice",`INV-${row.id}-B`,money(base)]],
+      impact:base, summary:`Two posted invoices of ${money(base)} reference the same shipment. The second invoice is the value to review for reversal.`
+    };
+    case 3: return {
+      records:[["Approved price",`PL-${row.id}`,`${money(rate)} per pair`],
+        ["ERP invoice",`INV-${row.id}`,`${units(qty)} pairs × ${money(rate+adjustment)}`]],
+      impact:qty*adjustment, summary:`The billed price exceeds the approved price by ${money(adjustment)} per pair. Across ${units(qty)} pairs the correction is ${money(qty*adjustment)}.`
+    };
+    case 4: return {
+      records:[["Approved scheme",`SCH-${row.id}`,`${money(adjustment)} off per eligible pair`],
+        ["ERP invoice",`INV-${row.id}`,`${units(qty)} eligible pairs · discount ${money(0)}`]],
+      impact:qty*adjustment, summary:`The invoice omits an approved ${money(adjustment)} discount on each of ${units(qty)} eligible pairs. The proposed adjustment is ${money(qty*adjustment)}.`
+    };
+    case 5: return {
+      records:[["Approved return",`RMA-${row.id}`,`${units(gap)} pairs received × ${money(rate)}`],
+        ["ERP credit register",row.id,"No matching credit posted"]],
+      impact:gap*rate, summary:`The warehouse accepted ${units(gap)} returned pairs. The credit register shows ${money(gap*rate)} still to be processed.`
+    };
+    case 6: return {
+      records:[["Approved return",`RMA-${row.id}`,`${units(gap)} pairs × ${money(rate)}`],
+        ["ERP credit note",`CN-${row.id}-A`,money(gap*rate)],
+        ["ERP credit note",`CN-${row.id}-B`,money(gap*rate)]],
+      impact:gap*rate, summary:`Two credits were posted for one return. The apparent duplicate totals ${money(gap*rate)}.`
+    };
+    case 7: return {
+      records:[["ERP invoice",`INV-${row.id}`,money(base)],
+        ["Dispute register",`DSP-${row.id}`,`${money(gap*rate)} disputed`],
+        ["Cash application",`RCPT-${row.id}`,`${money(base-gap*rate)} applied`]],
+      impact:gap*rate, summary:`After payments were applied, ${money(gap*rate)} remains unpaid and is tied to an open dispute.`
+    };
+  }
+}
+
+function makeCase({fy, month, day, sequence, team, product, rule, qty, gap, adjustment}) {
+  const [state,distributor,warehouse] = teams[team];
+  const [sku,rate] = products[product];
+  const row = {
+    id:`SO-${fy}-${String(sequence).padStart(4,"0")}`,
+    fy,month,opened:iso(fy,month+3,day), state,distributor,warehouse,sku,
+    rule,qty,gap,rate,adjustment,...rules[rule]
+  };
+  return {...row,...evidence(row)};
+}
+
+function generateCases() {
+  let seed = 89031;
+  const pick = max => {
+    seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
+    return Math.floor(seed / 4294967296 * max);
+  };
+  const rows = [];
+  for (const fy of [2024,2025,2026]) {
+    let sequence = 1;
+    const months = fy === 2026 ? 8 : 12;
+    for (let month=0; month<months; month++) {
+      const count = 14 + pick(13);
+      for (let index=0; index<count; index++) {
+        const qty = 60 + pick(401);
+        rows.push(makeCase({fy,month,day:1+pick(27),sequence:sequence++,team:pick(teams.length),
+          product:pick(products.length),rule:pick(rules.length),qty,gap:5+pick(Math.floor(qty*.23)),
+          adjustment:5+pick(31)}));
+      }
+    }
+  }
+  return rows;
+}
+
+const demo = makeCase({fy:2026,month:7,day:17,sequence:1000,team:0,product:1,
+  rule:0,qty:1000,gap:80,adjustment:0});
+const data = [...generateCases(),demo];
+const byId = id => document.getElementById(id);
+const dimensions = ["state","distributor","warehouse","sku","type"];
+const filters = ["fy","period",...dimensions];
+const pageSize = 12;
+let view = "overview";
+let pageNumber = 1;
+let visibleRows = [];
+
+function initFilters() {
+  for (const key of dimensions) {
+    const select = byId(key);
+    select.add(new Option("All",""));
+    const values = [...new Set(data.map(row => row[key]))].sort();
+    for (const value of values) select.add(new Option(value,value));
+  }
+}
+
+function currentFilters() {
+  return Object.fromEntries(filters.map(key => [key,byId(key).value]));
+}
+
+function selectCases(filter, year) {
+  return data.filter(row => row.fy === year
+    && (filter.period === "full" || row.month < 8)
+    && (view === "overview" || view === "workbench" || row.page === view)
+    && dimensions.every(key => !filter[key] || row[key] === filter[key]));
+}
+
+function snapshot(year, full) {
+  return full && year < 2026 ? iso(year,14,31) : iso(year,10,30);
+}
+
+function metric(title,value,caption,comparison) {
+  return `<section class="metric"><h2>${title}</h2><strong>${value}</strong><small>${caption}</small>
+    ${comparison ? `<small>${comparison}</small>` : ""}</section>`;
+}
+
+function bars(title, description, entries) {
+  const max = Math.max(1,...entries.map(entry => entry[1]));
+  const content = entries.map(([label,value]) => `<div class="barrow"><span>${label}</span>
+    <div class="track" aria-hidden="true"><div class="fill" style="width:${100*value/max}%"></div></div>
+    <strong>${money(value)}</strong></div>`).join("");
+  return `<section class="card"><h2>${title}</h2><p class="subtle">${description}</p>${content || "<p>No matching cases.</p>"}</section>`;
+}
+
+function groupCases(rows,key) {
+  const grouped = new Map();
+  for (const row of rows) {
+    if (!grouped.has(row[key])) grouped.set(row[key],[]);
+    grouped.get(row[key]).push(row);
+  }
+  return grouped;
+}
+
+function renderInsights(rows, asOf) {
+  if (!rows.length) {
+    byId("insights").innerHTML = "<p>No priorities for this selection. Adjust the filters to review other cases.</p>";
+    return;
+  }
+
+  const byType = groupCases(rows,"type");
+  const rankedTypes = [...byType.values()].sort((a,b) => sum(b)-sum(a));
+  const leading = rankedTypes[0];
+  const leadingCase = leading[0];
+  const cards = [{
+    priority:"Review today",
+    title:leadingCase.type,
+    insight:`${units(leading.length)} cases worth ${money(sum(leading))}. This is the largest exception type by recorded impact in the selection.`,
+    action:leadingCase.action,
+    row:leadingCase
+  }];
+
+  const aged = rows.filter(row => daysBetween(row.opened,asOf) >= 30);
+  if (aged.length) {
+    const oldest = aged.reduce((first,row) => row.opened < first.opened ? row : first);
+    cards.push({
+      priority:"Escalate today",
+      title:"Cases open for 30+ days",
+      insight:`${units(aged.length)} cases have been open at least 30 days. The oldest is ${units(daysBetween(oldest.opened,asOf))} days old with ${money(oldest.impact)} at stake.`,
+      action:`Escalate ${oldest.id} to ${oldest.owner} and record a review deadline. ${oldest.action}`,
+      row:oldest
+    });
+  }
+
+  const byDistributor = groupCases(leading,"distributor");
+  const distributorCases = [...byDistributor.values()].sort((a,b) => b.length-a.length || sum(b)-sum(a))[0];
+  if (distributorCases.length > 1) {
+    const example = distributorCases[0];
+    cards.push({
+      priority:"Review this week",
+      title:`Repeat cases at ${example.distributor}`,
+      insight:`${units(distributorCases.length)} of the ${units(leading.length)} ${example.type.toLowerCase()} cases are tied to this distributor, with ${money(sum(distributorCases))} in recorded impact.`,
+      action:`Review these cases together with ${example.owner}. Use ${example.id} to check whether the same process issue appears across the affected orders.`,
+      row:example
+    });
+  }
+
+  byId("insights").innerHTML = cards.map(({priority,title,insight,action,row}) => `
+    <article class="insight">
+      <span class="tag">${priority}</span>
+      <h3>${title}</h3>
+      <p>${insight}</p>
+      <p class="owner">Owner · ${row.owner}</p>
+      <p><strong>Next action</strong><br>${action}</p>
+      <button type="button" class="textbutton" data-case="${row.id}">Review ${row.id}</button>
+    </article>`).join("");
+}
+
+function render() {
+  const filter = currentFilters();
+  const year = Number(filter.fy);
+  const full = filter.period === "full";
+  const asOf = snapshot(year,full);
+  visibleRows = selectCases(filter,year).sort((a,b) => b.impact-a.impact
+    || daysBetween(b.opened,asOf)-daysBetween(a.opened,asOf) || a.id.localeCompare(b.id));
+  const prior = selectCases({...filter,period:year === 2026 ? "ytd" : filter.period},year-1);
+  const previousPeriod = !full || year === 2026 ? "prior FYTD" : "prior FY";
+  const categoryImpact = Object.entries(groups).map(([key,group]) => {
+    const current = sum(visibleRows.filter(row => row.group === key));
+    const previous = sum(prior.filter(row => row.group === key));
+    return {group,current,previous};
+  });
+  byId("metrics").innerHTML = categoryImpact.map(({group,current,previous}) =>
+    metric(group.name,money(current),group.hint,year > 2024 ? `vs ${money(previous)} in ${previousPeriod}` : "")
+  ).join("") + metric("Open exceptions",units(visibleRows.length),"Cases in the current selection",
+    year > 2024 ? `vs ${units(prior.length)} in ${previousPeriod}` : "");
+
+  const impactByType = rules.map(rule => [rule.type,sum(visibleRows.filter(row => row.type === rule.type))])
+    .filter(entry => entry[1] > 0).sort((a,b) => b[1]-a[1]).slice(0,5);
+  byId("analytics").innerHTML = bars("Exposure by category","Totals for the selected filters.",categoryImpact.map(({group,current}) => [group.name,current]))
+    + bars("Top exception types","Ranked by gross recorded impact.",impactByType);
+  renderInsights(visibleRows,asOf);
+  const totalPages = Math.max(1,Math.ceil(visibleRows.length/pageSize));
+  pageNumber = Math.min(pageNumber,totalPages);
+  const first = (pageNumber-1)*pageSize;
+  byId("scope").textContent = `${units(visibleRows.length)} cases · as of ${date(asOf)}${full && year === 2026 ? " · partial FY" : ""}`;
+  byId("case-rows").innerHTML = visibleRows.slice(first,first+pageSize).map(row => `<tr>
+    <td><button type="button" class="textbutton" data-case="${row.id}">${row.id}</button></td>
+    <td>${row.type}</td><td>${row.distributor}</td><td>${row.owner}</td>
+    <td class="amount"><span class="pill ${row.group}">${money(row.impact)}</span></td>
+    <td class="amount">${daysBetween(row.opened,asOf)} d</td></tr>`).join("")
+    || '<tr><td colspan="6">No matching exceptions. Adjust the filters or reset them.</td></tr>';
+  byId("page-count").textContent = `Page ${pageNumber} of ${totalPages}`;
+  byId("prev").disabled = pageNumber === 1;
+  byId("next").disabled = pageNumber === totalPages;
+  byId("export").disabled = visibleRows.length === 0;
+}
+
+function showPage(page, focus) {
+  view = page;
+  pageNumber = 1;
+  const [label,title,description] = pages[page];
+  byId("breadcrumb").textContent = `Order-to-cash / ${label}`;
+  byId("page-title").textContent = title;
+  byId("page-description").textContent = description;
+  const buttons = document.querySelectorAll("nav [data-page]");
+  for (const button of buttons) {
+    if (button.dataset.page === view) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  }
+  render();
+  if (focus) byId("page-title").focus();
+}
+
+function showCase(row) {
+  byId("detail-title").textContent = row.type;
+  byId("detail-content").innerHTML = `
+    <p class="subtle">${row.id} · Opened ${date(row.opened)} · ${row.distributor} · ${row.state}</p>
+    <p>${row.sku} · ${row.warehouse}</p>
+    <p><span class="pill ${row.group}">${groups[row.group].name}</span> <strong>${money(row.impact)}</strong></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Evidence records">
+      <table><caption>Source records</caption><thead><tr><th scope="col">Source</th><th scope="col">Reference</th><th scope="col">Evidence</th></tr></thead>
+      <tbody>${row.records.map(record => `<tr>${record.map(field => `<td>${field}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    </div>
+    <div class="callout"><strong>Evidence summary</strong><p>${row.summary}</p></div>
+    <p><strong>Next action for ${row.owner}</strong><br>${row.action}</p>
+    <small class="subtle">Summary generated from reconciliation rules. All records are synthetic.</small>`;
+  byId("detail").showModal();
+}
+
+function exportCases() {
+  const filter = currentFilters();
+  const asOf = snapshot(Number(filter.fy),filter.period === "full");
+  const header = ["Order","Opened","Snapshot","State","Distributor","Warehouse","SKU",
+    "Exception","Impact category","Impact INR","Age days","Owner","Next action"];
+  const rows = visibleRows.map(row => [row.id,row.opened,asOf,row.state,row.distributor,
+    row.warehouse,row.sku,row.type,groups[row.group].name,row.impact,
+    daysBetween(row.opened,asOf),row.owner,row.action]);
+  const escape = value => '"' + String(value).replaceAll('"','""') + '"';
+  const csv = [header,...rows].map(row => row.map(escape).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "revenueguard-exceptions.csv";
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+function renderLocation(focus) {
+  const page = location.hash.slice(1);
+  showPage(Object.hasOwn(pages,page) ? page : "overview",focus);
+}
+
+document.querySelector("nav").addEventListener("click",event => {
+  const button = event.target.closest("[data-page]");
+  if (button && button.dataset.page !== view) location.hash = button.dataset.page;
+});
+window.addEventListener("hashchange",() => renderLocation(true));
+byId("filters").addEventListener("submit",event => event.preventDefault());
+byId("filters").addEventListener("change",() => { pageNumber = 1; render(); });
+byId("reset-filters").addEventListener("click",() => { byId("filters").reset(); pageNumber = 1; render(); });
+byId("prev").addEventListener("click",() => { pageNumber--; render(); });
+byId("next").addEventListener("click",() => { pageNumber++; render(); });
+byId("export").addEventListener("click",exportCases);
+byId("demo").addEventListener("click",() => showCase(demo));
+document.querySelector("main").addEventListener("click",event => {
+  const button = event.target.closest("[data-case]");
+  if (button) showCase(data.find(row => row.id === button.dataset.case));
+});
+initFilters();
+renderLocation(false);
+</script>
+</body>
+</html>
