@@ -56,4 +56,5 @@ The panel recalculates for each view and filter selection. It identifies the hig
 - `README.md` describes the walkthrough, publishing steps and calculation rules.
 - `preview.png` shows the desktop overview and can be reused in the GitHub README or portfolio project card.
 
-![RevenueGuard 360 overview](preview.png)
+<img width="1500" height="1150" alt="preview" src="https://github.com/user-attachments/assets/7a274f42-cb40-462a-9f1c-4b00114ed08f" />
+
